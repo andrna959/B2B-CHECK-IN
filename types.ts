@@ -1,33 +1,37 @@
 
-export enum QueueStatus {
-  BOOKED = 'BOOKED',         // Pre-registered (Booking confirmed, not yet at location)
-  CHECKED_IN = 'CHECKED_IN', // Driver Arrived & Validated Booking
-  AT_GATE = 'AT_GATE',       // Arrived at Security Gate
-  VERIFIED = 'VERIFIED',     // Security Approved -> Waiting in Yard
-  REJECTED = 'REJECTED',     // Security Rejected
-  CALLED = 'CALLED',         // Admin Assigned Gate
-  LOADING = 'LOADING',       // At Dock / Loading Started
-  COMPLETED = 'COMPLETED',   // Loading Finished / Documents Received
-  EXITED = 'EXITED',         // Security Checked Out
-  CANCELLED = 'CANCELLED',
-  NO_SHOW = 'NO_SHOW'
-}
+export const QueueStatus = {
+  BOOKED: 'BOOKED',         // Pre-registered (Booking confirmed, not yet at location)
+  CHECKED_IN: 'CHECKED_IN', // Driver Arrived & Validated Booking
+  AT_GATE: 'AT_GATE',       // Arrived at Security Gate
+  VERIFIED: 'VERIFIED',     // Security Approved -> Waiting in Yard
+  REJECTED: 'REJECTED',     // Security Rejected
+  CALLED: 'CALLED',         // Admin Assigned Gate
+  LOADING: 'LOADING',       // At Dock / Loading Started
+  COMPLETED: 'COMPLETED',   // Loading Finished / Documents Received
+  EXITED: 'EXITED',         // Security Checked Out
+  CANCELLED: 'CANCELLED',
+  NO_SHOW: 'NO_SHOW'
+} as const;
+export type QueueStatus = typeof QueueStatus[keyof typeof QueueStatus];
 
-export enum Gate {
-  NONE = 'NONE',
-  GATE_2 = 'GATE_2',
-  GATE_4 = 'GATE_4'
-}
+export const Gate = {
+  NONE: 'NONE',
+  GATE_2: 'GATE_2',
+  GATE_4: 'GATE_4'
+} as const;
+export type Gate = typeof Gate[keyof typeof Gate];
 
-export enum Priority {
-  NORMAL = 'NORMAL',
-  URGENT = 'URGENT'
-}
+export const Priority = {
+  NORMAL: 'NORMAL',
+  URGENT: 'URGENT'
+} as const;
+export type Priority = typeof Priority[keyof typeof Priority];
 
-export enum EntryType {
-  WALK_IN = 'WALK_IN',
-  BOOKING = 'BOOKING'
-}
+export const EntryType = {
+  WALK_IN: 'WALK_IN',
+  BOOKING: 'BOOKING'
+} as const;
+export type EntryType = typeof EntryType[keyof typeof EntryType];
 
 export interface DriverData {
   id: string;

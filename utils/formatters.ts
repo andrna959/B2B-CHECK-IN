@@ -1,5 +1,5 @@
 
-import { QueueStatus } from '../types';
+import { QueueStatus } from '../types.ts';
 
 export const formatTime = (timestamp?: number) => {
   if (!timestamp) return '-';
